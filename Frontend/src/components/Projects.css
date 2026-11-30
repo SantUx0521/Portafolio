@@ -17,7 +17,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -48,3 +48,17 @@
 .card p { position: relative; color: var(--text-dim); font-size: 0.95rem; }
 .tags { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
 .tags span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); opacity: 0.6; }
+
+@media (max-width: 640px) {
+  .grid {
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.35rem;
+  }
+
+  .card h3 {
+    font-size: 1.25rem;
+  }
+}

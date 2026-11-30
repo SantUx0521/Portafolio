@@ -38,6 +38,36 @@
 .navbar ul a:hover::after { width: 100%; }
 
 @media (max-width: 640px) {
-  .navbar ul { gap: 1rem; }
-  .navbar ul a { font-size: 0.7rem; letter-spacing: 0.08em; }
+  .navbar,
+  .navbar.scrolled {
+    padding: 0.65rem 1rem;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .navbar-logo {
+    width: 100%;
+    text-align: center;
+    font-size: 1.35rem;
+  }
+
+  .navbar ul {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.1rem 0.5rem;
+  }
+
+  .navbar ul a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
 }
