@@ -1,0 +1,50 @@
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  list-style: none;
+  margin-top: 2rem;
+}
+.skills li {
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--neon-soft);
+  color: var(--neon);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.skills li:hover { border-color: var(--neon); box-shadow: var(--glow); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  display: block;
+  padding: 2rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--neon-soft);
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 229, 255, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--neon); }
+.card:hover::before { opacity: 1; }
+.card h3 { position: relative; color: var(--neon); font-size: 1.5rem; margin-bottom: 0.8rem; }
+.card p { position: relative; color: var(--text-dim); font-size: 0.95rem; }
+.tags { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.tags span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); opacity: 0.6; }

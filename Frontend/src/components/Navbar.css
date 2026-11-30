@@ -1,0 +1,43 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  transition: background 0.4s, border-color 0.4s, padding 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border-color: var(--neon-soft);
+  padding: 0.8rem 2rem;
+}
+.navbar-logo { font-size: 1.6rem; color: var(--neon); text-shadow: var(--glow); }
+.navbar ul { display: flex; gap: 2rem; list-style: none; }
+.navbar ul a {
+  position: relative;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.3s;
+}
+.navbar ul a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 1px;
+  background: var(--neon);
+  box-shadow: var(--glow);
+  transition: width 0.3s;
+}
+.navbar ul a:hover { color: var(--neon); }
+.navbar ul a:hover::after { width: 100%; }
+
+@media (max-width: 640px) {
+  .navbar ul { gap: 1rem; }
+  .navbar ul a { font-size: 0.7rem; letter-spacing: 0.08em; }
+}

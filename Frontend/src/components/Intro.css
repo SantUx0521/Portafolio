@@ -1,0 +1,152 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Las dos mitades que se abren */
+.intro-panel {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  background: #000;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.intro-panel--top { top: 0; }
+.intro-panel--bottom { bottom: 0; }
+.intro-panel--top::after,
+.intro-panel--bottom::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--neon);
+  box-shadow: var(--glow);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.intro-panel--top::after { bottom: 0; }
+.intro-panel--bottom::after { top: 0; }
+
+.intro--open .intro-panel--top { transform: translateY(-100%); }
+.intro--open .intro-panel--bottom { transform: translateY(100%); }
+.intro--open .intro-panel::after { opacity: 1; }
+
+.intro-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  transition: opacity 0.6s, transform 1s;
+}
+.intro--open .intro-center { opacity: 0; transform: scale(1.15); }
+
+/* ---------- Sello ---------- */
+.intro-seal {
+  width: clamp(180px, 34vw, 280px);
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.8));
+  animation: seal-pulse 3s ease-in-out infinite;
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.ring-1 { animation-delay: 0.1s; }
+.ring-2 { animation-delay: 0.35s; }
+.intro-logo {
+  opacity: 1;
+  animation: logo-appear 0.7s 2s ease both;
+}
+
+.ticks {
+  transform-origin: 100px 100px;
+  animation: spin 24s linear infinite;
+}
+.ticks line {
+  stroke-width: 1;
+  opacity: 0;
+  animation: fade-in 0.4s ease forwards;
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade-in { to { opacity: 0.9; } }
+@keyframes logo-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes seal-pulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.7)); }
+  50% { filter: drop-shadow(0 0 14px rgba(0, 229, 255, 1)); }
+}
+
+/* ---------- Nombre ---------- */
+.intro-name {
+  display: flex;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  color: var(--neon);
+  text-shadow: var(--glow);
+  min-height: 1.2em;
+}
+.intro-name span {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease;
+}
+.intro--name .intro-name span,
+.intro--open .intro-name span {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* ---------- Barra de carga ---------- */
+.intro-bar {
+  width: clamp(140px, 30vw, 240px);
+  height: 2px;
+  background: var(--neon-soft);
+  overflow: hidden;
+}
+.intro-bar span {
+  display: block;
+  height: 100%;
+  background: var(--neon);
+  box-shadow: var(--glow);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: load 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes load { to { transform: scaleX(1); } }
+
+/* ---------- Destello al abrir ---------- */
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.55), transparent 55%);
+  opacity: 0;
+}
+.intro--open .intro-flash { animation: flash 1.2s ease-out; }
+@keyframes flash {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro * { animation: none !important; transition: none !important; }
+}
